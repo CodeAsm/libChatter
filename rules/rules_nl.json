@@ -1,6 +1,12 @@
 {
     "language": "nl",
     "rules": [
+		{
+            "pattern": "default",
+            "response": "Sorry, ik begrijp je niet.",
+            "regex": false,
+            "weight": 1.0
+        },
         {
             "pattern": "hallo",
             "response": "Hoi! Hoe kan ik je helpen?",
@@ -16,6 +22,16 @@
             "response": "Waarom voel je {1}?",
             "regex": true,
             "weight": 1.5
-        }
+        },
+		{
+			"pattern": "wat is jouw naam",
+			"response": "Ik ben een AI-assistent.",
+			"weight": 1.0
+		},
+		{
+			"pattern": "bedankt",
+			"response": "Graag gedaan!",
+			"weight": 1.0
+		}
     ]
 }

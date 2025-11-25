@@ -1,6 +1,12 @@
 {
     "language": "de",
     "rules": [
+		{
+			"pattern": "default",
+			"response": "Entschuldigung, ich verstehe dich nicht.",
+			"regex": false,
+			"weight": 1.0
+		},
         {
             "pattern": "hallo",
             "response": "Hallo! Wie kann ich helfen?",
@@ -16,6 +22,16 @@
             "response": "Warum fühlst du {1}?",
             "regex": true,
             "weight": 1.5
-        }
+        },
+		{
+			"pattern": "wie heißt du",
+			"response": "Ich bin ein KI-Assistent.",
+			"weight": 1.0
+		},
+		{
+			"pattern": "danke",
+			"response": "Gern geschehen!",
+			"weight": 1.0
+		}
     ]
 }

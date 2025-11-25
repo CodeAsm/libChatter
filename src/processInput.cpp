@@ -8,29 +8,44 @@ ChatResult processInput(Chatbot& chatbot,
     ChatResult result;
     result.detectedLang = detectLanguage(input);
 
+    static std::string lastDetectedLang = "unknown"; // Houd de laatst gedetecteerde taal bij
+
     bool supported = false;
     for (auto &s : supportedLangs) {
-        if (s == result.detectedLang) { supported = true; break; }
+        if (s == result.detectedLang) { 
+            supported = true; 
+            break; 
+        }
     }
 
     if (!supported) {
-        result.response = "Sorry, ik begrijp deze taal niet.";
-        result.replyLang = "none";
-        return result;
+        // Als de huidige taal niet wordt ondersteund, gebruik de laatst gedetecteerde taal
+        if (lastDetectedLang != "unknown" && 
+            std::find(supportedLangs.begin(), supportedLangs.end(), lastDetectedLang) != supportedLangs.end()) {
+            result.detectedLang = lastDetectedLang;
+            result.replyLang = lastDetectedLang;
+        } else {
+            result.replyLang = "none";
+            result.response = chatbot.respond("default"); // Gebruik de fallbackregel
+            return result;
+        }
     }
 
-    // attempt to load rules_{lang}.json from ./rules/ by default
+    // Probeer de regels voor de gedetecteerde taal te laden
     static std::string lastLoaded = "";
     std::string jsonPath = std::string("../rules/rules_") + result.detectedLang + ".json";
     if (lastLoaded != result.detectedLang) {
         bool ok = chatbot.loadLanguageFile(jsonPath);
         if (!ok) {
-            result.response = "Internal: missing rules for language " + result.detectedLang;
             result.replyLang = "none";
+            result.response = chatbot.respond("default"); // Gebruik de fallbackregel
             return result;
         }
         lastLoaded = result.detectedLang;
     }
+
+    // Werk de laatst gedetecteerde taal bij
+    lastDetectedLang = result.detectedLang;
 
     result.response = chatbot.respond(input);
     result.replyLang = result.detectedLang;
