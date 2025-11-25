@@ -1,0 +1,21 @@
+{
+    "language": "nl",
+    "rules": [
+        {
+            "pattern": "hallo",
+            "response": "Hoi! Hoe kan ik je helpen?",
+            "weight": 1.0
+        },
+        {
+            "pattern": "hoe gaat het",
+            "response": "Met mij gaat het goed, dank je!",
+            "weight": 1.0
+        },
+        {
+            "pattern": "ik voel (.*)",
+            "response": "Waarom voel je {1}?",
+            "regex": true,
+            "weight": 1.5
+        }
+    ]
+}

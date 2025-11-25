@@ -1,0 +1,21 @@
+{
+    "language": "de",
+    "rules": [
+        {
+            "pattern": "hallo",
+            "response": "Hallo! Wie kann ich helfen?",
+            "weight": 1.0
+        },
+        {
+            "pattern": "wie geht",
+            "response": "Mir geht es gut, danke!",
+            "weight": 1.0
+        },
+        {
+            "pattern": "ich fühle (.*)",
+            "response": "Warum fühlst du {1}?",
+            "regex": true,
+            "weight": 1.5
+        }
+    ]
+}
