@@ -8,12 +8,14 @@
 
 using json = nlohmann::json;
 
+// Helper function to convert string to lowercase
 static std::string lower(const std::string& s) {
     std::string out = s;
     std::transform(out.begin(), out.end(), out.begin(), [](unsigned char c){ return std::tolower(c); });
     return out;
 }
 
+// Load language words from a JSON file
 std::map<std::string, std::vector<std::string>> loadLangWords(const std::string& filePath) {
     std::ifstream file(filePath);
     if (!file.is_open()) {
@@ -31,6 +33,7 @@ std::map<std::string, std::vector<std::string>> loadLangWords(const std::string&
     return langWords;
 }
 
+// Detect the language of the given text
 std::string detectLanguage(const std::string& text) {
     std::string t = lower(text);
 

@@ -32,6 +32,16 @@
 			"pattern": "bedankt",
 			"response": "Graag gedaan!",
 			"weight": 1.0
+		},
+		{
+			"pattern": "tot ziens",
+			"response": "Tot de volgende keer!",
+			"weight": 1.0
+		},
+		{
+			"pattern": "help",
+			"response": "Natuurlijk! Waar heb je hulp bij nodig?",
+			"weight": 1.0
 		}
     ]
 }

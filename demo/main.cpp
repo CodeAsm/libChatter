@@ -2,6 +2,7 @@
 #include "chatbot.h"
 #include "processInput.h"
 
+// Simple demo main function
 int main() {
     Chatbot bot;
     std::vector<std::string> supported = {"nl", "en", "de"};
