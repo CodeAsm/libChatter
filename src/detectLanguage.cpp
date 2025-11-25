@@ -3,6 +3,10 @@
 #include <map>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <nlohmann/json.hpp> // Ensure you have added the JSON library
+
+using json = nlohmann::json;
 
 static std::string lower(const std::string& s) {
     std::string out = s;
@@ -10,14 +14,28 @@ static std::string lower(const std::string& s) {
     return out;
 }
 
+std::map<std::string, std::vector<std::string>> loadLangWords(const std::string& filePath) {
+    std::ifstream file(filePath);
+    if (!file.is_open()) {
+        throw std::runtime_error("Failed to open language words file: " + filePath);
+    }
+
+    json j;
+    file >> j;
+
+    std::map<std::string, std::vector<std::string>> langWords;
+    for (auto& [key, value] : j.items()) {
+        langWords[key] = value.get<std::vector<std::string>>();
+    }
+
+    return langWords;
+}
+
 std::string detectLanguage(const std::string& text) {
     std::string t = lower(text);
 
-    static std::map<std::string, std::vector<std::string>> langWords = {
-        { "nl", {" de ", " het ", " een ", "hallo", "hoi", "ik ", "jij", "gaat", "ben", "hoe"} },
-        { "en", {" the ", " and ", " hello", " hi ", " you ", " are ", " how "} },
-        { "de", {" der ", " die ", " und ", "hallo", " ich ", " du ", " wie ", "geht"} }
-    };
+    // Load the language words list from the JSON file
+    static std::map<std::string, std::vector<std::string>> langWords = loadLangWords("../rules/lang_words.json");
 
     std::map<std::string, int> score;
     for (auto &kv : langWords) {
