@@ -21,7 +21,7 @@ ChatResult processInput(Chatbot& chatbot,
 
     // attempt to load rules_{lang}.json from ./rules/ by default
     static std::string lastLoaded = "";
-    std::string jsonPath = std::string("rules/rules_") + result.detectedLang + ".json";
+    std::string jsonPath = std::string("../rules/rules_") + result.detectedLang + ".json";
     if (lastLoaded != result.detectedLang) {
         bool ok = chatbot.loadLanguageFile(jsonPath);
         if (!ok) {
