@@ -15,7 +15,7 @@ Files:
 - CMakeLists.txt
 
 Requirements:
-- CMake >= 3.14
+- CMake >= 4.2.0 (cause who needs older support? if so, hack the cmakefile please)
 - A C++17 compiler
 - Internet access for CMake to fetch nlohmann/json (or add it manually)
 
