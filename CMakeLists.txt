@@ -13,19 +13,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json)
 
-add_library(chatbot_core
+add_library(chatter
     src/chatbot.cpp
     src/detectLanguage.cpp
     src/processInput.cpp
 )
 
-target_include_directories(chatbot_core PUBLIC include)
-target_link_libraries(chatbot_core PUBLIC nlohmann_json::nlohmann_json)
+target_include_directories(chatter PUBLIC include)
+target_link_libraries(chatter PUBLIC nlohmann_json::nlohmann_json)
 
 # demo executable
 add_executable(chatbot_demo demo/main.cpp)
-target_link_libraries(chatbot_demo PRIVATE chatbot_core)
+target_link_libraries(chatbot_demo PRIVATE chatter)
 
-# install rules into etc/chatbot_module/rules by default
-install(DIRECTORY rules/ DESTINATION share/chatbot_module/rules)
-install(TARGETS chatbot_core chatbot_demo DESTINATION lib)
+# install rules and binaries
+install(DIRECTORY rules/ DESTINATION bin/rules)
+install(TARGETS chatter chatbot_demo DESTINATION bin)
